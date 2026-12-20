@@ -313,7 +313,7 @@ The full agreement is in [the course-check contract](../COURSE-CHECK-CONTRACT.md
 
 # CI on GitHub
 
-CI runs six checks (jobs) on every push to `main` and on every pull request. The
+CI runs five checks (jobs) on every push to `main` and on every pull request. The
 [first-hour guide](first-hour.md#what-ci-checks) lists what each one checks. To see why one failed:
 click the red cross next to the commit, then **Details** next to the failed job, and read the log
 from the first red line.
@@ -345,32 +345,6 @@ answer within 60 seconds. The site's own log follows the message in the job's lo
 
 **What to do:** read the site's log in the job for the first error. Then run `npm run build` and
 `npm start` on your own computer to see the same error there.
-
-<a id="ai-note-missing"></a>
-
-## AI note: missing.
-
-> AI note: missing. Your pull request's description has no heading "## AI note: what I asked AI, and what I checked". (…)
-
-**What it means:** the `ai-note` job looks for that heading in your pull request's description, and
-it is not there. It only runs on pull requests.
-
-**What to do:** on GitHub, open your pull request and edit its description (the **…** menu on the
-description, then **Edit**). Add the heading exactly as written, and under it write what you asked an
-AI tool and how you checked its answer. If you used no AI, write: No AI used. Save. CI runs again by
-itself: you do not need a new commit.
-
-A pull request made with GitHub's **Revert** button needs no AI note: its description starts with
-"Reverts owner/repository#12", and the check passes it as it is.
-
-## AI note: empty.
-
-> AI note: empty. Under "## AI note: what I asked AI, and what I checked" in your pull request's description, write what you asked an AI tool and how you checked its answer. (…)
-
-**What it means:** the heading is there, but nothing is under it except the template's hint.
-
-**What to do:** the same as for [AI note: missing.](#ai-note-missing): write your note under the
-heading, or "No AI used.", and save the description.
 
 ## A model change has no migration
 

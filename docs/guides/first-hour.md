@@ -366,9 +366,8 @@ You may try a booking. Use made-up details only: this is a practice project, and
 
 **Something else?** You chose **Create a new branch for this commit and start a pull request** by
 mistake? Then Vercel builds a preview of that branch, with its own copy of your database, and your
-live site does not have the change yet. On GitHub, open the pull request that commit started. Fill in
-its AI note (under `## AI note: what I asked AI, and what I checked`; "No AI used." is fine), then
-**Merge pull request**. The change then reaches `main`, and your live site is built again.
+live site does not have the change yet. On GitHub, open the pull request that commit started, then
+choose **Merge pull request**. The change then reaches `main`, and your live site is built again.
 
 ### Step 19: wait for Vercel
 
@@ -395,7 +394,7 @@ log. Then look it up in [the troubleshooting guide](troubleshooting.md#ci-on-git
 
 ### What CI checks
 
-The CI workflow is called **CI** (the file `.github/workflows/ci.yml`). It has six jobs:
+The CI workflow is called **CI** (the file `.github/workflows/ci.yml`). It has five jobs:
 
 | Job | What it checks |
 | --- | --- |
@@ -403,27 +402,18 @@ The CI workflow is called **CI** (the file `.github/workflows/ci.yml`). It has s
 | `types-fresh` | the generated files (`payload-types.ts`, the admin's import map) are up to date |
 | `migrations` | the migrations apply, no migration is missing, removals are explained |
 | `browser-checks` | the built site in a real browser at 390 and 1100 px wide, with an accessibility check |
-| `ai-note` | the pull request's AI note is filled in (pull requests only) |
 | `leftovers` | the Campus Cycle example is replaced (off until you switch it on) |
 
 A pull request that changes only documents (files in `docs/`, or Markdown files) skips the
 `browser-checks` job: those files cannot change the site.
 
-On a push to `main`, as in step 18, `ai-note` and `leftovers` are skipped: GitHub shows them as
-skipped, and the commit still gets its green tick.
-
-The `ai-note` job reads the part of a pull request's description under this heading, from the
-pull request template:
-
-```markdown
-## AI note: what I asked AI, and what I checked
-```
-
-Write there what you asked an AI tool and how you checked its answer, or "No AI used.".
+On a push to `main`, as in step 18, `leftovers` is skipped: GitHub shows it as skipped, and the
+commit still gets its green tick.
 
 **Why editing a description runs every check again:** CI also runs when you edit a pull request's
-description or title. So a fixed AI note turns green without a new commit, and each commit always
-keeps a full result for every check.
+description or title. So a reason you add for a removal (under **Why this removes or
+renames**) turns green without a new commit, and each commit always keeps a full result for every
+check.
 
 ---
 

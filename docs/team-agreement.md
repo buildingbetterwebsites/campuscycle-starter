@@ -102,7 +102,6 @@ before it is merged, because a full event must never accept a reservation.
 The author of a pull request merges it when all of this is true:
 
 - The author tried the change on its preview, at a narrow width too when something visible changed.
-- Its AI note is filled in.
 - The starter's checks have finished. The author read what they say, and fixed what a red check found
   when that was possible.
 - A change to the content model has its migration. Only the content-model pair creates migrations.
@@ -110,26 +109,6 @@ The author of a pull request merges it when all of this is true:
 We ask a teammate for a review when the author is not sure of a change.
 
 TODO: keep this list or change it, add your own rules, then delete this line.
-
-## The AI note
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** The first paragraph below is the course's rule: keep it. Then say how your team checks
-what an AI tool wrote before you use it. A pull request made with GitHub's **Revert** button needs no
-note.
-
-**Example of a note:** *What I asked AI:* how to show "Full" on an event with no seats left. *What I
-checked:* on the preview, I reserved the last seat with made-up details. The event then showed
-"Full", and the form refused a second reservation.
-
-</td></tr></table>
-
-Every pull request has the section *AI note: what I asked AI, and what I checked*, under that exact
-heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
-no AI tool was used, the note says "No AI used".
-
-- **How we check what an AI tool wrote before we use it:** TODO:
 
 ## When someone stops contributing
 

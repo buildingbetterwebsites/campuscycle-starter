@@ -23,7 +23,3 @@
 ## Why this removes or renames
 
 <!-- Only when a migration in this pull request drops or renames a table, a column or a list of choices (a select field's options), or changes what kind of value a column holds. Say what goes and why that is safe: a removed column's data is gone for good. Otherwise leave this empty. -->
-
-## AI note: what I asked AI, and what I checked
-
-<!-- Write what you asked an AI tool and how you checked its answer. If you used no AI, write: No AI used. -->

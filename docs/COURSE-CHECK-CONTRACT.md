@@ -157,11 +157,10 @@ A test fixture with both fields added proves this (`tests/fixtures/config-after-
   - `types-fresh`;
   - `migrations`: migrations apply, no migration missing, removals flagged;
   - `browser-checks`;
-  - `ai-note`: pull requests only;
   - `leftovers`: off by default.
 
   W4's "CI is green on that commit" means GitHub's combined check status for that commit is success.
-- **Pull request template:** `.github/pull_request_template.md`. The AI-note heading is exactly `## AI note: what I asked AI, and what I checked`. The `ai-note` job fails when the text under that heading is empty or still the template's placeholder. "No AI used." passes.
+- **Pull request template:** `.github/pull_request_template.md`. It ends with the heading `## Why this removes or renames`. A copy made before 20 December 2026 also has a heading `## AI note: what I asked AI, and what I checked` and a job `ai-note` that reads it. No checker looks at either.
 - **Home page:**
   - The page is `src/app/(site)/page.tsx`.
   - The component W4 students are told to change is `src/components/site/Hero.tsx`. **This path is stable.** The chapter (10.4) asks learners to put their own name in the Hero's tagline as the change. The W4 check compares the git blob sha of `src/components/site/Hero.tsx` at the student's deployed commit with the template's. The template's blob sha, recorded for its first publication (6 October 2026): `TEMPLATE_HERO_BLOB_SHA = 0c89194ec818ad7a1dec6a5eba492ffc73a8df1a`. `git rev-parse HEAD:src/components/site/Hero.tsx` on the published template's first commit gives the same value.
