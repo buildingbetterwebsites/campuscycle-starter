@@ -147,8 +147,6 @@ const PREFIXES = [
   'The seed did not finish',
   'This slot is full',
   'Too many bookings',
-  'AI note: missing',
-  'AI note: empty',
   'A model change has no migration',
   'The migration tool needs an answer',
   'The migration check could not tell',
@@ -211,8 +209,6 @@ const MESSAGES: Message[] = [
   { file: 'scripts/lib/watchdog.mjs', code: 'The seed did not finish within 110 seconds.' },
   { file: 'src/tasks/book-slot/capacity.ts', code: 'This slot is full. Choose another time.' },
   { file: 'src/tasks/book-slot/createBooking.ts', code: 'Too many bookings from this device. Try again in an hour.' },
-  { file: 'scripts/ci/ai-note.mjs', code: 'AI note: missing.' },
-  { file: 'scripts/ci/ai-note.mjs', code: 'AI note: empty.' },
   { file: 'scripts/ci/migration-missing.mjs', code: 'A model change has no migration' },
   { file: 'scripts/ci/migration-missing.mjs', code: 'The migration tool needs an answer' },
   { file: 'scripts/ci/migration-missing.mjs', code: 'The migration check could not tell whether a migration is missing' },
@@ -454,25 +450,10 @@ describe('the fixed wording shared with the course', () => {
     for (const [file, text] of guides) expect(text, file).not.toMatch(/team website/i)
   })
 
-  it('quotes the AI-note heading exactly as the pull request template holds it', () => {
-    const heading = '## AI note: what I asked AI, and what I checked'
-    expect(read('.github/pull_request_template.md')).toContain(heading)
-    expect(firstHour).toContain(heading)
-    for (const [file, text] of guides) {
-      let fenced = false
-      for (const line of text.split(/\r?\n/)) {
-        if (line.startsWith('```')) fenced = !fenced
-        // A guide's own heading (such as "## AI note: missing.") is not a quote of the template's.
-        if (!fenced && line.startsWith('## ')) continue
-        if (/## AI note/.test(line)) expect(line, file).toContain(heading)
-      }
-    }
-  })
-
-  it('names the six CI jobs exactly as .github/workflows/ci.yml does', () => {
+  it('names the five CI jobs exactly as .github/workflows/ci.yml does', () => {
     const ci = read('.github/workflows/ci.yml')
     const jobs = [...ci.slice(ci.indexOf('\njobs:\n')).matchAll(/^ {2}([a-z-]+):$/gm)].map((match) => match[1])
-    expect(jobs).toHaveLength(6)
+    expect(jobs).toHaveLength(5)
     for (const job of jobs) expect(firstHour).toContain(`\`${job}\``)
   })
 
@@ -541,7 +522,6 @@ describe('the project document templates', () => {
       'How we communicate',
       'How we decide',
       'When a pull request is done',
-      'The AI note',
       'When someone stops contributing',
       'Agreed by',
     ],

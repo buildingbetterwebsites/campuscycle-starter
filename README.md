@@ -19,8 +19,8 @@ copy-paste changes instead, like [the recipes](docs/guides/recipes.md).
   that build and change the database's tables), and the build checks that every one has run. The
   starter's commands refuse to touch the live data from your own computer, and a preview that points
   at it stops.
-- **CI checks** on GitHub for every change: lint, types, tests, migrations, the AI note and the site
-  in a real browser.
+- **CI checks** on GitHub for every change: lint, types, tests, migrations and the site in a real
+  browser.
 
 It is built with Next.js 16 and Payload CMS 3 on a Postgres database (Neon), with images in Vercel
 Blob, Tailwind CSS 4, and TypeScript.

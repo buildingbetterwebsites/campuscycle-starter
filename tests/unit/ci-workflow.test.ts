@@ -7,16 +7,16 @@ import { describe, expect, it } from 'vitest'
 const ci = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8')
 
 describe('.github/workflows/ci.yml', () => {
-  it('is the workflow "CI" with exactly the six jobs the course checkers know, in order', () => {
+  it('is the workflow "CI" with exactly the five jobs the course checkers know, in order', () => {
     expect(ci).toMatch(/^name: CI$/m)
     // The job names: two spaces in, after the line "jobs:" (the triggers above are indented the same way).
     const jobs = [...ci.slice(ci.indexOf('\njobs:\n')).matchAll(/^ {2}([a-z-]+):$/gm)].map((match) => match[1])
-    expect(jobs).toEqual(['test', 'types-fresh', 'migrations', 'browser-checks', 'ai-note', 'leftovers'])
+    expect(jobs).toEqual(['test', 'types-fresh', 'migrations', 'browser-checks', 'leftovers'])
   })
 
   it('runs every job again when a pull request is edited, so each commit keeps a full result', () => {
-    // "edited": saving a fixed AI note (or a reason for a removal) runs the checks again without a new
-    // commit. Every job runs on it, not only ai-note: an edit cancels the run still in progress for
+    // "edited": saving a reason for a removal runs the checks again without a new commit. Every job
+    // runs on it, not only migrations: an edit cancels the run still in progress for
     // the same pull request (the concurrency group below), and a partial re-run would leave that
     // commit without test results.
     expect(ci).toMatch(/^ {2}pull_request:\n(?: {4}#.*\n)* {4}types: \[opened, synchronize, reopened, edited\]$/m)
@@ -47,8 +47,7 @@ describe('.github/workflows/ci.yml', () => {
     for (const line of uses) expect(line).toMatch(/^\s+PR_BODY: \$\{\{ github\.event\.pull_request\.body \}\}$/)
   })
 
-  it('runs ai-note only for pull requests, and leftovers only when switched on', () => {
-    expect(ci).toMatch(/ {2}ai-note:\n {4}if: github\.event_name == 'pull_request'/)
+  it('runs leftovers only when switched on', () => {
     expect(ci).toMatch(/ {2}leftovers:\n {4}if: vars\.CAMPUS_CYCLE_LEFTOVERS == 'fail'/)
   })
 })

@@ -1,6 +1,6 @@
 // Reads one section of a pull request's description (its "body"), the way the pull request template
-// lays it out: a "## " heading, then the text under it, up to the next heading. Used by the CI checks
-// that read the description: the AI note (ai-note.mjs) and the removals check (removals.mjs).
+// lays it out: a "## " heading, then the text under it, up to the next heading. Used by the CI check
+// that reads the description, the removals check (removals.mjs).
 
 /**
  * The text under the heading `## <title>`, or null when the description has no such heading.

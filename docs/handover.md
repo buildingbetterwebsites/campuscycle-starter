@@ -140,7 +140,7 @@ member has tried it on the preview.
 - A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
   Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
-  with its preview and its AI note. Its author waits for the starter's checks, reads what they say,
+  with its preview. Its author waits for the starter's checks, reads what they say,
   and merges it into `main`.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its

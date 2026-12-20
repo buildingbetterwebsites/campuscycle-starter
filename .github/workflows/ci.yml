@@ -6,7 +6,6 @@
 #   types-fresh    the generated files (payload-types.ts, the admin's import map) are up to date
 #   migrations     the migrations apply, no migration is missing, removals are explained
 #   browser-checks the built site in a real browser at 390 and 1100 px, with axe (npm run check)
-#   ai-note        the pull request's AI note is filled in (pull requests only)
 #   leftovers      the Campus Cycle example is replaced (off until you switch it on)
 #
 # Once your site has its own name (docs/guides/recipes.md, R1), the starter's tests of the Campus Cycle
@@ -16,8 +15,8 @@ name: CI
 
 on:
   pull_request:
-    # "edited": saving a changed description runs the checks again, so a fixed AI note (or a reason
-    # for a removal) turns green without a new commit.
+    # "edited": saving a changed description runs the checks again, so a reason for a removal turns
+    # green without a new commit.
     types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
@@ -266,25 +265,6 @@ jobs:
       - name: The site's log, when a check failed
         if: failure() && steps.changes.outputs.run == 'true'
         run: tail -n 200 next-start.log || true
-
-  # The AI note in the pull request's description (scripts/ci/ai-note.mjs). Pull requests only: a push
-  # to main has no description.
-  ai-note:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-
-      # The description goes in through a setting (PR_BODY), never pasted into the command line itself,
-      # so nothing anyone writes in a description can run as a command here.
-      - name: Check the AI note
-        env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: node scripts/ci/ai-note.mjs
 
   # Has the project replaced the Campus Cycle example (scripts/ci/leftovers.mjs)? Off until you switch
   # it on: on GitHub, Settings → Secrets and variables → Actions → Variables, add
